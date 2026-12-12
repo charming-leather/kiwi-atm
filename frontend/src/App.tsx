@@ -21,6 +21,7 @@
 
 import { useState } from 'react'
 import type { PointerEvent } from 'react'
+import { playSound } from './services/soundManager'
 import './App.css'
 
 type Screen = 'welcome' | 'pin' | 'menu'
@@ -52,8 +53,17 @@ function App() {
   const [walletOpen, setWalletOpen] = useState(false)
   const [walletCash] = useState(1500)
   const [balance] = useState(8450)
+  const [soundEnabled, setSoundEnabled] = useState(true)
+  const [soundVolume, setSoundVolume] = useState(35)
+  function playAtmSound(sound: Parameters<typeof playSound>[0]) {
+     if (!soundEnabled) return
+     
+     playSound(sound, soundVolume / 100)
+    }
 
   function insertCard() {
+    playAtmSound('cardInsert')
+
     setCardInserted(true)
     setPin('')
     setMessage('')
@@ -63,6 +73,8 @@ function App() {
   }
 
   function ejectCard() {
+    playAtmSound('cardInsert')
+
     setCardInserted(false)
     setPin('')
     setMessage('')
@@ -111,50 +123,64 @@ function App() {
   }
 
   function addDigit(digit: string) {
-    if (pin.length >= 4 || attempts >= 3) return
+  if (pin.length >= 4 || attempts >= 3) return
 
-    setPin((current) => current + digit)
-    setMessage('')
-  }
+  playAtmSound('keypad')
+  setPin((current) => current + digit)
+  setMessage('')
+}
 
   function clearPin() {
-    setPin('')
-    setMessage('')
+  if (pin.length > 0) {
+    playAtmSound('button')
   }
+
+  setPin('')
+  setMessage('')
+}
 
   function removeDigit() {
-    setPin((current) => current.slice(0, -1))
-    setMessage('')
+  if (pin.length > 0) {
+    playAtmSound('button')
   }
+
+  setPin((current) => current.slice(0, -1))
+  setMessage('')
+}
 
   function submitPin() {
-    if (pin.length !== 4) {
-      setMessage('Please enter all 4 digits.')
-      return
-    }
-
-    if (pin === '1234') {
-      setMessage('')
-      setScreen('menu')
-      return
-    }
-
-    const nextAttempts = attempts + 1
-    setAttempts(nextAttempts)
-    setPin('')
-
-    if (nextAttempts >= 3) {
-      setMessage('Too many incorrect attempts. Your card is locked.')
-    } else {
-      setMessage(
-        `Incorrect PIN. ${3 - nextAttempts} attempt(s) remaining.`,
-      )
-    }
+  if (pin.length !== 4) {
+    playAtmSound('error')
+    setMessage('Please enter all 4 digits.')
+    return
   }
+
+  if (pin === '1234') {
+    playAtmSound('success')
+    setMessage('')
+    setScreen('menu')
+    return
+  }
+
+  playAtmSound('error')
+
+  const nextAttempts = attempts + 1
+  setAttempts(nextAttempts)
+  setPin('')
+
+  if (nextAttempts >= 3) {
+    setMessage('Too many incorrect attempts. Your card is locked.')
+  } else {
+    setMessage(
+      `Incorrect PIN. ${3 - nextAttempts} attempt(s) remaining.`,
+    )
+  }
+}
 
   function selectService(label: string) {
-    setMessage(`${label} will be available in the next development stage.`)
-  }
+  playAtmSound('selection')
+  setMessage(`${label} will be available in the next development stage.`)
+}
 
   function renderKeypad() {
     const digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
@@ -410,6 +436,30 @@ function App() {
 
           <footer className="atm-footer">
             <span>KIWI · ZA</span>
+
+            <div className="sound-controls">
+              <button
+                className="sound-toggle"
+                type="button"
+                onClick={() => setSoundEnabled((enabled) => !enabled)}
+                aria-label={soundEnabled ? 'Turn sounds off' : 'Turn sounds on'}
+                title={soundEnabled ? 'Turn sounds off' : 'Turn sounds on'}
+              >
+                {soundEnabled ? '♫ Sound ON' : '♫ Sound OFF'}
+              </button>
+
+              <input
+                className="sound-volume"
+                type="range"
+                min="0"
+                max="100"
+                value={soundVolume}
+                onChange={(event) => setSoundVolume(Number(event.target.value))}
+                aria-label="Sound volume"
+                disabled={!soundEnabled}
+              />
+            </div>
+
             <span className="footer-detail" />
           </footer>
         </section>
