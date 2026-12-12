@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# KIWI ATM - Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment variables
+.env.*
+!.env.example
+frontend/.env*
+!frontend/.env.example
+
+# Python virtual environments
+backend/.venv/
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
