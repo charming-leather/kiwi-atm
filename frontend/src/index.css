@@ -1,26 +1,21 @@
-
-/*
- * KIWI ATM
- * Global application styles and design tokens.
+/**
+ * KIWI ATM - Global Styles
+ *
+ * This file defines the global styling rules for the application.
+ *
+ * It includes base styles, typography, page layout defaults,
+ * shared styling rules and global element resets.
  */
 
 :root {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
-
-  color: #f3f5f0;
-  background: #101a16;
+  color: #1b2a20;
+  background: #e8eee8;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  --color-background: #101a16;
-  --color-surface: #192720;
-  --color-text: #f3f5f0;
-  --color-text-muted: #a3afa6;
-  --color-accent: #a8c995;
-  --color-border: rgba(255, 255, 255, 0.12);
 }
 
 * {
@@ -47,6 +42,11 @@ select {
 
 button {
   cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid #9fe0b3;
+  outline-offset: 3px;
 }
 
 #root {
