@@ -1084,3 +1084,59 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/**
+ * KIWI ATM - Sound Controls
+ */
+
+.sound-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.sound-toggle {
+  padding: 6px 9px;
+  color: #d5e3d9;
+  background: rgb(0 0 0 / 22%);
+  border: 1px solid rgb(159 224 179 / 25%);
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.sound-toggle:hover {
+  background: rgb(159 224 179 / 15%);
+}
+
+.sound-volume {
+  width: 65px;
+  height: 4px;
+  accent-color: #9fe0b3;
+  cursor: pointer;
+}
+
+.sound-volume:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .sound-controls {
+    gap: 5px;
+  }
+
+  .sound-toggle {
+    padding: 5px 6px;
+    font-size: 9px;
+  }
+
+  .sound-volume {
+    width: 45px;
+  }
+}
+
